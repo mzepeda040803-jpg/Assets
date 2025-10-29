@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import java.awt.desktop.AboutEvent;
+
 public class House extends Asset{
     private String address;
     private int condition;
@@ -48,6 +50,7 @@ public class House extends Asset{
 
     @Override
     public double getValue(){
+        double houseValue = 0;
         double pricePerSquareFoot = 0;
 
         // A house's value is determined as
@@ -59,28 +62,30 @@ public class House extends Asset{
 
         switch (condition) {
             case 1:
-                pricePerSquareFoot = 180.00;
+                houseValue = squareFoot * 180.00;
                 System.out.println("Excellent");
                 break;
             case 2:
-                pricePerSquareFoot = 130.00;
+                houseValue = squareFoot * 130.00;
                 System.out.println("Good");
                 break;
             case 3:
-                pricePerSquareFoot = 90.00;
+                houseValue = squareFoot * 90.00;
                 System.out.println("Fair");
                 break;
             case 4:
-                pricePerSquareFoot = 80.00;
+                houseValue = squareFoot * 80.00;
                 System.out.println("poor");
                 break;
             default:
-                pricePerSquareFoot = 0;
+                houseValue = 0;
                 System.out.println("Unknown condition at this time.");
                 break;
         }
-        double value = (squareFoot * pricePerSquareFoot) + (lotSize * 0.25);
-        return value;
+        double lotValue = lotSize * 0.25;
+        return houseValue + lotValue;
+//        double value = (squareFoot * pricePerSquareFoot) + (lotSize * 0.25);
+//        return value;
 
     }
 

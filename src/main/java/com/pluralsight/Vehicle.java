@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import java.time.LocalDate;
+
 public class Vehicle extends Asset{
     private String makeModel;
     private int year;
@@ -38,7 +40,26 @@ public class Vehicle extends Asset{
 
     @Override
     public double getValue(){
-        double age = 0;
+        double originalCost = getOriginalCost();
+        double currentCost = 0;
+        int currentYear = LocalDate.now().getYear();
+        int vehicleAge = currentYear - year;
+        double value = (originalCost * 0.03 * vehicleAge);
+
+        if (vehicleAge <= 3) {
+            currentCost = originalCost - (0.03 * originalCost);
+        }else if (vehicleAge <= 6){
+            currentCost = originalCost - (0.06 * originalCost);
+        }else if (vehicleAge <= 10){
+            currentCost = originalCost - (0.08 * originalCost);
+        }else {
+            currentCost = 1000.00;
+        }
+
+        if (odometer > 1000.00)
+
+
+
 
         // A car's value is determined as
 // 0-3 years old - 3% reduced value of cost per year
@@ -48,12 +69,10 @@ public class Vehicle extends Asset{
 // MINUS reduce final value by 25% if over 100,000 miles
 // unless makeModel contains word Honda or Toyota
 
-        switch (age) {
-            case 1:
-                age = 0
-        }
 
 
-        return getValue();
+
+
+//        return getValue();
     }
 }
